@@ -1,3 +1,4 @@
+using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Encounters;
 using BaseLib.Abstracts;
 using Godot;
 using MegaCrit.Sts2.Core.Models;
@@ -11,6 +12,7 @@ public class EurekaOrthos() : CustomActModel(1)
 
     public override IEnumerable<EncounterModel> GenerateAllEncounters() =>
     [
+        ModelDb.Encounter<TestEncounter>(),
         ..ModelDb.Act<Overgrowth>().AllEncounters
     ];
 
@@ -19,9 +21,9 @@ public class EurekaOrthos() : CustomActModel(1)
         ..ModelDb.Act<Glory>().AllEvents
     ];
 
-    public override Color MapTraveledColor => new ("4b7b7b"); //1D1E2F
-    public override Color MapUntraveledColor => new ("72b3b3"); //60717C
-    public override Color MapBgColor => new ("6bdbdc"); //819A97
+    public override Color MapTraveledColor => new ("4b7b7b");
+    public override Color MapUntraveledColor => new ("72b3b3");
+    public override Color MapBgColor => new ("6bdbdc");
 
     protected override string CustomMapTopBgPath => "res://AjamaEurekaOrthos/images/ui/map/map_top_eureka_orthos.png";
     protected override string CustomMapMidBgPath => "res://AjamaEurekaOrthos/images/ui/map/map_middle_eureka_orthos.png";
