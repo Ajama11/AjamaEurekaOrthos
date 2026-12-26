@@ -1,4 +1,5 @@
 using System.Reflection;
+using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Patches;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Modding;
@@ -25,5 +26,6 @@ public partial class MainFile : Node
         Harmony harmony = new(ModId);
 
         harmony.PatchAll(assembly);
+        MintySpireCompatPatch.Init(harmony);
     }
 }

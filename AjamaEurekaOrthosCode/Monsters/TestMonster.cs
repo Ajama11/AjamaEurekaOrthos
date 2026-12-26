@@ -1,9 +1,11 @@
 using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Extensions;
+using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Intents;
 using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Utils;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -23,33 +25,47 @@ public class TestMonster : CustomMonsterModel
 
     public override string CustomVisualPath => "res://scenes/creature_visuals/crossbow_ruby_raider.tscn";
 
+    private Creature? Target { get; set; }
+
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         List<MonsterState> states = [];
 
-        MoveState bigAttack = new ("BIG_ATTACK", BigAttack, new SingleAttackIntent(BigAttackDamage));
+        MoveState bigAttack = new ("BIG_ATTACK", BigAttack, new TargetedSingleAttackIntent(BigAttackDamage, GetTarget));
         MoveState multiHit = new ("MULTI_HIT", MultiHit, new MultiAttackIntent(MultiHitDamage, MultiHitTimes));
         MoveState buff = new ("BUFF", Buff, new BuffIntent());
 
-        bigAttack.FollowUpState = multiHit;
-        multiHit.FollowUpState = buff;
-        buff.FollowUpState = bigAttack;
+        bigAttack.FollowUpState = bigAttack;
+        // bigAttack.FollowUpState = multiHit;
+        // multiHit.FollowUpState = buff;
+        // buff.FollowUpState = bigAttack;
         
         states.Add(bigAttack);
-        states.Add(multiHit);
-        states.Add(buff);
+        // states.Add(multiHit);
+        // states.Add(buff);
 
-        return new MonsterMoveStateMachine(states, buff);
+        return new MonsterMoveStateMachine(states, bigAttack);
+    }
+
+    private Creature GetTarget()
+    {
+        if (_creature == null) return null!;
+
+        Target = Rng.NextItem(CombatState.PlayerCreatures.Where(creature => creature.IsAlive))!;
+        
+        return Target;
     }
 
     private async Task BigAttack(IReadOnlyList<Creature> targets)
     {
         await DamageCmd.Attack(BigAttackDamage)
-            .FromMonster(this)
+            .FromMonsterTargeted(this, Target!)
             .WithAttackerAnim("Attack", 0.25f)
             .WithAttackerFx(VfxCmd.screamVfx)
             .WithHitFx(VfxCmd.bluntPath)
             .Execute(null);
+
+        GetTarget();
     }
 
     private async Task MultiHit(IReadOnlyList<Creature> targets)

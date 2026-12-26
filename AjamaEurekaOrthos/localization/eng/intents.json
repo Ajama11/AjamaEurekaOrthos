@@ -1,0 +1,4 @@
+{
+  "AJAMAEUREKAORTHOS-FORMAT_DAMAGE_SINGLE": "{Damage}{IsMultiplayer:→{IsYou:You|{Target}}|}",
+  "AJAMAEUREKAORTHOS-ATTACK.description": "This enemy intends to [gold]Attack[/gold] {IsMultiplayer:{IsYou:you|[gold]{Target}[/gold]} |}for [blue]{Damage}[/blue] damage{Repeat:plural:| [blue]{}[/blue] times}."
+}
