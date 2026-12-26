@@ -25,7 +25,17 @@ public class TestMonster : CustomMonsterModel
 
     public override string CustomVisualPath => "res://scenes/creature_visuals/crossbow_ruby_raider.tscn";
 
-    private Creature? Target { get; set; }
+    private Creature? Target
+    {
+        get;
+        set
+        {
+            field = value;
+            BigAttackMove?.Intents.OfType<TargetedSingleAttackIntent>().First().Target = value;
+        }
+    }
+
+    private MoveState? BigAttackMove { get; set; }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
@@ -43,6 +53,8 @@ public class TestMonster : CustomMonsterModel
         states.Add(bigAttack);
         // states.Add(multiHit);
         // states.Add(buff);
+
+        BigAttackMove = bigAttack;
 
         return new MonsterMoveStateMachine(states, bigAttack);
     }
