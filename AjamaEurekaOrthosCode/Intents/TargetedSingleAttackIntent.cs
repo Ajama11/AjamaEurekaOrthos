@@ -16,12 +16,12 @@ public class TargetedSingleAttackIntent : SingleAttackIntent, ITargetedIntent
     
     protected override LocString IntentLabelFormat => new ("intents", $"{MainFile.ModId.ToUpperInvariant()}-FORMAT_DAMAGE_SINGLE");
     
-    public TargetedSingleAttackIntent(int damage, Func<Creature> getTarget) : base(damage)
+    public TargetedSingleAttackIntent(int damage, Func<Creature?> getTarget) : base(damage)
     {
         Target = getTarget();
     }
 
-    public TargetedSingleAttackIntent(Func<decimal> damageCalc, Func<Creature> getTarget) : base(damageCalc)
+    public TargetedSingleAttackIntent(Func<decimal> damageCalc, Func<Creature?> getTarget) : base(damageCalc)
     {
         Target = getTarget();
     }

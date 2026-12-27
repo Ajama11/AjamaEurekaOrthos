@@ -29,8 +29,8 @@ public class TestMonster : AjamaEurekaOrthosMonster
     {
         List<MonsterState> states = [];
 
-        MoveState bigAttack = new ("BIG_ATTACK", BigAttack, new TargetedSingleAttackIntent(BigAttackDamage, GetTarget));
-        MoveState multiHit = new ("MULTI_HIT", MultiHit, new TargetedMultiAttackIntent(MultiHitDamage, MultiHitTimes, GetTarget));
+        MoveState bigAttack = new ("BIG_ATTACK", BigAttack, new TargetedSingleAttackIntent(BigAttackDamage, AcquireTarget));
+        MoveState multiHit = new ("MULTI_HIT", MultiHit, new TargetedMultiAttackIntent(MultiHitDamage, MultiHitTimes, AcquireTarget));
         MoveState buff = new ("BUFF", Buff, new BuffIntent());
 
         bigAttack.FollowUpState = multiHit;
@@ -50,13 +50,9 @@ public class TestMonster : AjamaEurekaOrthosMonster
         return new MonsterMoveStateMachine(states, multiHit);
     }
 
-    private Creature GetTarget()
+    protected override Creature? AcquireTargetInner()
     {
-        if (_creature == null) return null!;
-
-        Target = Rng.NextItem(CombatState.PlayerCreatures.Where(creature => creature.IsAlive))!;
-        
-        return Target;
+        return Rng.NextItem(CombatState.PlayerCreatures.Where(creature => creature.IsAlive));
     }
 
     private async Task BigAttack(IReadOnlyList<Creature> targets)
@@ -68,7 +64,7 @@ public class TestMonster : AjamaEurekaOrthosMonster
             .WithHitFx(VfxCmd.bluntPath)
             .Execute(null);
 
-        GetTarget();
+        AcquireTarget();
     }
 
     private async Task MultiHit(IReadOnlyList<Creature> targets)
@@ -82,7 +78,7 @@ public class TestMonster : AjamaEurekaOrthosMonster
             .WithHitFx(VfxCmd.slashPath)
             .Execute(null);
         
-        GetTarget();
+        AcquireTarget();
     }
 
     private async Task Buff(IReadOnlyList<Creature> targets)

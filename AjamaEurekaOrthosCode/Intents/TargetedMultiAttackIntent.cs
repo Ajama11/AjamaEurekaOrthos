@@ -15,12 +15,12 @@ public class TargetedMultiAttackIntent : MultiAttackIntent, ITargetedIntent
     
     protected override LocString IntentLabelFormat => new ("intents", $"{MainFile.ModId.ToUpperInvariant()}-FORMAT_DAMAGE_MULTI");
     
-    public TargetedMultiAttackIntent(int damage, int repeat, Func<Creature> getTarget) : base(damage, repeat)
+    public TargetedMultiAttackIntent(int damage, int repeat, Func<Creature?> getTarget) : base(damage, repeat)
     {
         Target = getTarget();
     }
 
-    public TargetedMultiAttackIntent(int damage, Func<int> repeatCalc, Func<Creature> getTarget) : base(damage, repeatCalc)
+    public TargetedMultiAttackIntent(int damage, Func<int> repeatCalc, Func<Creature?> getTarget) : base(damage, repeatCalc)
     {
         Target = getTarget();
     }

@@ -17,7 +17,21 @@ public abstract class AjamaEurekaOrthosMonster : CustomMonsterModel
                 move.Intents.OfType<ITargetedIntent>().First().Target = value;
         }
     }
-    
+
+    public Creature? AcquireTarget()
+    {
+        if (_creature == null) return null!;
+
+        Target = AcquireTargetInner();
+        
+        return Target;
+    }
+
+    protected virtual Creature? AcquireTargetInner()
+    {
+        return null;
+    }
+
     public List<MoveState> TargetedMoves { get; set; } = [];
 
     protected override void AfterCloned()
