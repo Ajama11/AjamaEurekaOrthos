@@ -1,5 +1,6 @@
 using System.Reflection;
 using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Intents;
+using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Monsters;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -92,7 +93,16 @@ public static class MintySpireCompatPatch
         {
             foreach (var enemy in creature.CombatState.Enemies.Where(enemy => enemy.IsAlive))
             {
-                foreach (var intent in enemy.Monster!.NextMove.Intents.OfType<TargetedSingleAttackIntent>())
+                if (enemy.Monster is not AjamaEurekaOrthosMonster monster) continue;
+                
+                foreach (var intent in monster.NextMove.Intents.OfType<TargetedSingleAttackIntent>())
+                {
+                    if (intent.Target == LocalContext.GetMe(creature.CombatState)?.Creature) continue;
+
+                    damageToRemove += intent.GetTotalDamage([creature], enemy);
+                }
+                
+                foreach (var intent in monster.NextMove.Intents.OfType<TargetedMultiAttackIntent>())
                 {
                     if (intent.Target == LocalContext.GetMe(creature.CombatState)?.Creature) continue;
 

@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace AjamaEurekaOrthos.AjamaEurekaOrthosCode.Intents;
 
-public class TargetedSingleAttackIntent : SingleAttackIntent
+public class TargetedSingleAttackIntent : SingleAttackIntent, ITargetedIntent
 {
     public Creature? Target { get; set; }
     

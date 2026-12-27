@@ -14,49 +14,40 @@ using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 
 namespace AjamaEurekaOrthos.AjamaEurekaOrthosCode.Monsters;
 
-public class TestMonster : CustomMonsterModel
+public class TestMonster : AjamaEurekaOrthosMonster
 {
     public override int MinInitialHp => Helpers.Deadly(300, 250);
     public override int MaxInitialHp => MinInitialHp;
 
-    private int BigAttackDamage => Helpers.Deadly(9, 7);
+    private int BigAttackDamage => Helpers.Deadly(2, 7);
     private int MultiHitDamage => Helpers.Deadly(1, 1);
     private int MultiHitTimes => Helpers.Deadly(5, 4);
 
     public override string CustomVisualPath => "res://scenes/creature_visuals/crossbow_ruby_raider.tscn";
-
-    private Creature? Target
-    {
-        get;
-        set
-        {
-            field = value;
-            BigAttackMove?.Intents.OfType<TargetedSingleAttackIntent>().First().Target = value;
-        }
-    }
-
-    private MoveState? BigAttackMove { get; set; }
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         List<MonsterState> states = [];
 
         MoveState bigAttack = new ("BIG_ATTACK", BigAttack, new TargetedSingleAttackIntent(BigAttackDamage, GetTarget));
-        MoveState multiHit = new ("MULTI_HIT", MultiHit, new MultiAttackIntent(MultiHitDamage, MultiHitTimes));
+        MoveState multiHit = new ("MULTI_HIT", MultiHit, new TargetedMultiAttackIntent(MultiHitDamage, MultiHitTimes, GetTarget));
         MoveState buff = new ("BUFF", Buff, new BuffIntent());
 
-        bigAttack.FollowUpState = bigAttack;
+        bigAttack.FollowUpState = multiHit;
+        multiHit.FollowUpState = bigAttack;
+        
         // bigAttack.FollowUpState = multiHit;
         // multiHit.FollowUpState = buff;
         // buff.FollowUpState = bigAttack;
         
         states.Add(bigAttack);
-        // states.Add(multiHit);
+        states.Add(multiHit);
         // states.Add(buff);
 
-        BigAttackMove = bigAttack;
+        TargetedMoves.Add(bigAttack);
+        TargetedMoves.Add(multiHit);
 
-        return new MonsterMoveStateMachine(states, bigAttack);
+        return new MonsterMoveStateMachine(states, multiHit);
     }
 
     private Creature GetTarget()
@@ -83,13 +74,15 @@ public class TestMonster : CustomMonsterModel
     private async Task MultiHit(IReadOnlyList<Creature> targets)
     {
         await DamageCmd.Attack(MultiHitDamage)
-            .FromMonster(this)
+            .FromMonsterTargeted(this, Target!)
             .WithHitCount(MultiHitTimes)
             .WithAttackerAnim("Attack", 0.25f)
             .OnlyPlayAnimOnce()
             .WithAttackerFx(VfxCmd.screamVfx)
             .WithHitFx(VfxCmd.slashPath)
             .Execute(null);
+        
+        GetTarget();
     }
 
     private async Task Buff(IReadOnlyList<Creature> targets)

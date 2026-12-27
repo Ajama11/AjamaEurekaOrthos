@@ -22,6 +22,7 @@ public class TestEncounter() : CustomEncounterModel(RoomType.Monster)
     [
         // (ModelDb.Monster<Chomper>().ToMutable(), null),
         // (ModelDb.Monster<TwigSlimeM>().ToMutable(), null)
+        (ModelDb.Monster<TestMonster>().ToMutable(), null),
         (ModelDb.Monster<TestMonster>().ToMutable(), null)
     ];
 }
