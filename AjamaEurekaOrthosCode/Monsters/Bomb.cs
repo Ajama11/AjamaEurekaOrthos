@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
@@ -30,25 +31,28 @@ public class Bomb : AjamaEurekaOrthosMonster
         MoveState bigAttack = new ("BIG_ATTACK", BigAttack, new TargetedSingleAttackIntent(BigAttackDamage, AcquireTarget));
         MoveState multiHit = new ("MULTI_HIT", MultiHit, new TargetedMultiAttackIntent(MultiHitDamage, MultiHitTimes, AcquireTarget));
         MoveState buff = new ("BUFF", Buff, new BuffIntent());
+        MoveState burn = new("BURN", Burn, new TargetedStatusIntent(3, AcquireTarget));
 
-        bigAttack.FollowUpState = multiHit;
-        multiHit.FollowUpState = bigAttack;
-        
         // bigAttack.FollowUpState = multiHit;
-        // multiHit.FollowUpState = buff;
-        // buff.FollowUpState = bigAttack;
+        // multiHit.FollowUpState = bigAttack;
+        
+        bigAttack.FollowUpState = burn;
+        multiHit.FollowUpState = bigAttack;
+        burn.FollowUpState = multiHit;
         
         states.Add(bigAttack);
         states.Add(multiHit);
         // states.Add(buff);
+        states.Add(burn);
 
         TargetedMoves.Add(bigAttack);
         TargetedMoves.Add(multiHit);
+        TargetedMoves.Add(burn);
 
-        return new MonsterMoveStateMachine(states, multiHit);
+        return new MonsterMoveStateMachine(states, burn);
     }
 
-    protected override Creature? AcquireTargetInner()
+    protected override Creature? _AcquireTargetInner()
     {
         return Target is { IsAlive: true }
             ? Target
@@ -96,5 +100,15 @@ public class Bomb : AjamaEurekaOrthosMonster
         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(),
             Creature, 1,
             Creature, null);
+    }
+    
+    private async Task Burn(IReadOnlyList<Creature> targets)
+    {
+        SfxCmd.Play(CastSfx);
+        await CreatureCmd.TriggerAnim(Creature, "Cast", 0.5f);
+
+        await CardPileCmd.AddToCombatAndPreview<Burn>(Target!, PileType.Discard, 3, null);
+
+        AcquireTarget();
     }
 }

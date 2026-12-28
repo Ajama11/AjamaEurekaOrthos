@@ -50,7 +50,7 @@ public class TestMonster : AjamaEurekaOrthosMonster
         return new MonsterMoveStateMachine(states, multiHit);
     }
 
-    protected override Creature? AcquireTargetInner()
+    protected override Creature? _AcquireTargetInner()
     {
         return Rng.NextItem(CombatState.PlayerCreatures.Where(creature => creature.IsAlive));
     }

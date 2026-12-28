@@ -22,12 +22,12 @@ public abstract class AjamaEurekaOrthosMonster : CustomMonsterModel
     {
         if (_creature == null) return null!;
 
-        Target = AcquireTargetInner();
+        Target = _AcquireTargetInner();
         
         return Target;
     }
 
-    protected virtual Creature? AcquireTargetInner()
+    protected virtual Creature? _AcquireTargetInner()
     {
         return null;
     }

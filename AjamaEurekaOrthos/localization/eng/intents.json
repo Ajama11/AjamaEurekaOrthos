@@ -1,5 +1,7 @@
 {
   "AJAMAEUREKAORTHOS-FORMAT_DAMAGE_SINGLE": "{Damage}[font_size=18]{IsMultiplayer:→{IsYou:You|{Target}}|}[/font_size]",
   "AJAMAEUREKAORTHOS-FORMAT_DAMAGE_MULTI": "{Damage}[font_size=18]x{Repeat}{IsMultiplayer:→{IsYou:You|{Target}}|}[/font_size]",
-  "AJAMAEUREKAORTHOS-ATTACK.description": "This enemy intends to [gold]Attack[/gold] {IsMultiplayer:{IsYou:you|[gold]{Target}[/gold]} |}for [blue]{Damage}[/blue] damage{Repeat:plural:| [blue]{}[/blue] times}."
+  "AJAMAEUREKAORTHOS-ATTACK.description": "This enemy intends to [gold]Attack[/gold] {IsMultiplayer:{IsYou:you|[gold]{Target}[/gold]} |}for [blue]{Damage}[/blue] damage{Repeat:plural:| [blue]{}[/blue] times}.",
+  "AJAMAEUREKAORTHOS-FORMAT_STATUS": "{CardCount}[font_size=18]{IsMultiplayer:→{IsYou:You|{Target}}|}[/font_size]",
+  "AJAMAEUREKAORTHOS-STATUS.description": "This enemy intends to give {IsMultiplayer:{IsYou:you|[gold]{Target}[/gold]}|} [blue]{CardCount}[/blue] [gold]Status[/gold] {CardCount:plural:card|cards}."
 }
