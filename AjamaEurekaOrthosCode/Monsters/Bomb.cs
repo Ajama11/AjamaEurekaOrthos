@@ -32,6 +32,8 @@ public class Bomb : AjamaEurekaOrthosMonster
         MoveState multiHit = new ("MULTI_HIT", MultiHit, new TargetedMultiAttackIntent(MultiHitDamage, MultiHitTimes, AcquireTarget));
         MoveState buff = new ("BUFF", Buff, new BuffIntent());
         MoveState burn = new("BURN", Burn, new TargetedStatusIntent(3, AcquireTarget));
+        MoveState debuff = new("DEBUFF", Debuff, new TargetedDebuffIntent(AcquireTarget));
+        
 
         // bigAttack.FollowUpState = multiHit;
         // multiHit.FollowUpState = bigAttack;
@@ -39,17 +41,20 @@ public class Bomb : AjamaEurekaOrthosMonster
         bigAttack.FollowUpState = burn;
         multiHit.FollowUpState = bigAttack;
         burn.FollowUpState = multiHit;
+        debuff.FollowUpState = debuff;
         
         states.Add(bigAttack);
         states.Add(multiHit);
         // states.Add(buff);
         states.Add(burn);
+        states.Add(debuff);
 
         TargetedMoves.Add(bigAttack);
         TargetedMoves.Add(multiHit);
         TargetedMoves.Add(burn);
+        TargetedMoves.Add(debuff);
 
-        return new MonsterMoveStateMachine(states, burn);
+        return new MonsterMoveStateMachine(states, debuff);
     }
 
     protected override Creature? _AcquireTargetInner()
@@ -108,6 +113,18 @@ public class Bomb : AjamaEurekaOrthosMonster
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.5f);
 
         await CardPileCmd.AddToCombatAndPreview<Burn>(Target!, PileType.Discard, 3, null);
+
+        AcquireTarget();
+    }
+    
+    private async Task Debuff(IReadOnlyList<Creature> targets)
+    {
+        SfxCmd.Play(CastSfx);
+        await CreatureCmd.TriggerAnim(Creature, "Cast", 0.5f);
+
+        await PowerCmd.Apply<FrailPower>(new ThrowingPlayerChoiceContext(),
+            Target!, 1,
+            Creature, null);
 
         AcquireTarget();
     }
