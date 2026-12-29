@@ -1,3 +1,5 @@
 {
-  
+  "AJAMAEUREKAORTHOS-VOLATILE_POWER.title": "Volatile",
+  "AJAMAEUREKAORTHOS-VOLATILE_POWER.description": "When this creature dies, it explodes, dealing damage.",
+  "AJAMAEUREKAORTHOS-VOLATILE_POWER.smartDescription": "When this creature takes unblocked attack damage, it becomes [gold]Stunned[/gold].\nWhen this creature dies, it explodes, dealing [blue]{Amount}[/blue] damage."
 }

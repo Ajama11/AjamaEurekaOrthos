@@ -1,5 +1,6 @@
 using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Extensions;
 using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Intents;
+using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Powers;
 using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -8,6 +9,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.MonsterMoves;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 
@@ -24,37 +26,49 @@ public class Bomb : AjamaEurekaOrthosMonster
 
     public override string CustomVisualPath => "res://scenes/creature_visuals/gas_bomb.tscn";
 
+    public RandomBranchState RandomBranch
+    {
+        get;
+        private set
+        {
+            AssertMutable();
+            field = value;
+        }
+    } = null!;
+
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
         List<MonsterState> states = [];
 
         MoveState bigAttack = new ("BIG_ATTACK", BigAttack, new TargetedSingleAttackIntent(BigAttackDamage, AcquireTarget));
         MoveState multiHit = new ("MULTI_HIT", MultiHit, new TargetedMultiAttackIntent(MultiHitDamage, MultiHitTimes, AcquireTarget));
-        MoveState buff = new ("BUFF", Buff, new BuffIntent());
+        // MoveState buff = new ("BUFF", Buff, new BuffIntent());
         MoveState burn = new("BURN", Burn, new TargetedStatusIntent(3, AcquireTarget));
         MoveState debuff = new("DEBUFF", Debuff, new TargetedDebuffIntent(AcquireTarget));
         
-
-        // bigAttack.FollowUpState = multiHit;
-        // multiHit.FollowUpState = bigAttack;
+        RandomBranch = new RandomBranchState("RANDOM");
+        RandomBranch.AddBranch(bigAttack, MoveRepeatType.CannotRepeat);
+        RandomBranch.AddBranch(multiHit, MoveRepeatType.CannotRepeat);
+        RandomBranch.AddBranch(burn, MoveRepeatType.CannotRepeat);
+        RandomBranch.AddBranch(debuff, MoveRepeatType.CannotRepeat);
         
-        bigAttack.FollowUpState = burn;
-        multiHit.FollowUpState = bigAttack;
-        burn.FollowUpState = multiHit;
-        debuff.FollowUpState = debuff;
+        bigAttack.FollowUpState = RandomBranch;
+        multiHit.FollowUpState = RandomBranch;
+        burn.FollowUpState = RandomBranch;
+        debuff.FollowUpState = RandomBranch;
         
         states.Add(bigAttack);
         states.Add(multiHit);
-        // states.Add(buff);
         states.Add(burn);
         states.Add(debuff);
+        states.Add(RandomBranch);
 
         TargetedMoves.Add(bigAttack);
         TargetedMoves.Add(multiHit);
         TargetedMoves.Add(burn);
         TargetedMoves.Add(debuff);
 
-        return new MonsterMoveStateMachine(states, debuff);
+        return new MonsterMoveStateMachine(states, RandomBranch);
     }
 
     protected override Creature? _AcquireTargetInner()
@@ -68,6 +82,10 @@ public class Bomb : AjamaEurekaOrthosMonster
     {
         await PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), 
             Creature, 1, 
+            Creature, null);
+        
+        await PowerCmd.Apply<VolatilePower>(new ThrowingPlayerChoiceContext(), 
+            Creature, 10, 
             Creature, null);
     }
 
