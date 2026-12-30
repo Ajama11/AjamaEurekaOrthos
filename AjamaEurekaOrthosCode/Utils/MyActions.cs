@@ -188,5 +188,25 @@ public class MyActions
     
     #endregion
     
-    
+    public static async Task<IEnumerable<CardModel>> CreateCards<T>(
+        int amount,
+        MonsterModel sourceMonster, IReadOnlyList<Creature> targets,
+        PileType pile = PileType.Hand,
+        CardPilePosition position = CardPilePosition.Bottom,
+        bool preview = true, float previewTime = 1.2f,
+        Func<List<CardModel>, List<CardModel>>? modifyCardsBeforePreview = null)
+        where T : CardModel
+    {
+        List<CardModel> allCards = [];
+
+        foreach (var creature in targets.Where(c => c.Player != null))
+        {
+            allCards.AddRange(await CreateCards(
+                ModelDb.Card<T>(), amount,
+                creature.Player!, sourceMonster.CombatState,
+                pile, position, preview, previewTime, modifyCardsBeforePreview));
+        }
+        
+        return allCards;
+    }
 }

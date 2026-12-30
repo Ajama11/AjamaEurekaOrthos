@@ -22,6 +22,8 @@ public class Nectar() : AjamaEurekaOrthosCard(0,
         new PowerVar<StrengthPower>(1)
     ];
 
+    public bool ExtraPauseBeforePlaying { get; set; }
+
     protected override async Task OnPlay(
         PlayerChoiceContext choiceContext,
         CardPlay play)

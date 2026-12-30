@@ -46,9 +46,18 @@ public class Rafflesia : AjamaEurekaOrthosMonster
         SfxCmd.Play(CastSfx);
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.5f);
 
-        await CardPileCmd.AddToCombatAndPreview<Nectar>(targets, PileType.Hand, 1, null);
+        await MyActions.CreateCards<Nectar>(1, this, targets, modifyCardsBeforePreview: list =>
+        {
+            foreach (var card in list.OfType<Nectar>())
+                card.ExtraPauseBeforePlaying = true;
+            return list;
+        });
 
-        await Cmd.Wait(0.2f);
+        await PowerCmd.Apply<HypnotizedPower>(new ThrowingPlayerChoiceContext(),
+            targets, 1,
+            Creature, null);
+
+        await Cmd.Wait(0.5f);
 
         foreach (var target in targets.Where(c => c.IsPlayer))
         {
@@ -60,6 +69,13 @@ public class Rafflesia : AjamaEurekaOrthosMonster
 
             foreach (var power in powers)
             {
+                if (power is Nectar { ExtraPauseBeforePlaying: true } nectar)
+                {
+                    nectar.ExtraPauseBeforePlaying = false;
+                    await CardPileCmd.Add(nectar, PileType.Play);
+                    await Cmd.Wait(0.1f);
+                }
+                
                 await CardCmd.AutoPlay(new BlockingPlayerChoiceContext(), power, null);
             }
         }

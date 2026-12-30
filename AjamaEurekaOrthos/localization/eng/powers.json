@@ -4,5 +4,8 @@
   "AJAMAEUREKAORTHOS-VOLATILE_POWER.smartDescription": "When this creature takes unblocked attack damage, it becomes [gold]Stunned[/gold].\nWhen this creature dies, it explodes, dealing [blue]{Amount}[/blue] damage.",
   "AJAMAEUREKAORTHOS-HYPNOTIC_AROMA_POWER.title": "Hypnotic Aroma",
   "AJAMAEUREKAORTHOS-HYPNOTIC_AROMA_POWER.description": "Whenever you play a Power, you gain [gold]Disintegration[/gold].",
-  "AJAMAEUREKAORTHOS-HYPNOTIC_AROMA_POWER.smartDescription": "Whenever you play a Power, you gain [blue]{Amount}[/blue] [gold]Disintegration[/gold]."
+  "AJAMAEUREKAORTHOS-HYPNOTIC_AROMA_POWER.smartDescription": "Whenever you play a Power, you gain [blue]{Amount}[/blue] [gold]Disintegration[/gold].",
+  "AJAMAEUREKAORTHOS-HYPNOTIZED_POWER.title": "Hypnotized",
+  "AJAMAEUREKAORTHOS-HYPNOTIZED_POWER.description": "[red]Your body is moving on its own![/red]",
+  "AJAMAEUREKAORTHOS-HYPNOTIZED_POWER.smartDescription": "[red]Your body is moving on its own![/red]"
 }
