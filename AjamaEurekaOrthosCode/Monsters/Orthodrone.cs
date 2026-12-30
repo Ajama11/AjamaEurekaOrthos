@@ -15,14 +15,15 @@ using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 
 namespace AjamaEurekaOrthos.AjamaEurekaOrthosCode.Monsters;
 
-public class Bomb : AjamaEurekaOrthosMonster
+public class Orthodrone : AjamaEurekaOrthosMonster
 {
-    public override int MinInitialHp => Helpers.Deadly(33, 30);
-    public override int MaxInitialHp => Helpers.Deadly(37, 34);
+    public override int MinInitialHp => Helpers.Hp(33, 30);
+    public override int MaxInitialHp => Helpers.Hp(37, 34);
 
-    private int BigAttackDamage => Helpers.Deadly(2, 7);
-    private int MultiHitDamage => Helpers.Deadly(1, 1);
+    private int BigAttackDamage => Helpers.Dread(11, 9, 7);
+    private int MultiHitDamage => 1;
     private int MultiHitTimes => Helpers.Deadly(5, 4);
+    private int BurnAmount => Helpers.Dread(4, 3);
 
     public override string CustomVisualPath => "res://scenes/creature_visuals/gas_bomb.tscn";
 
@@ -130,7 +131,7 @@ public class Bomb : AjamaEurekaOrthosMonster
         SfxCmd.Play(CastSfx);
         await CreatureCmd.TriggerAnim(Creature, "Cast", 0.5f);
 
-        await CardPileCmd.AddToCombatAndPreview<Burn>(Target!, PileType.Discard, 3, null);
+        await CardPileCmd.AddToCombatAndPreview<Burn>(Target!, PileType.Discard, BurnAmount, null);
 
         AcquireTarget();
     }

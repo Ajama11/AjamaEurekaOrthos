@@ -16,14 +16,14 @@ public class TestEncounter() : CustomEncounterModel(RoomType.Monster)
         // ModelDb.Monster<Chomper>(),
         // ModelDb.Monster<TwigSlimeM>()
         ModelDb.Monster<TestMonster>(),
-        ModelDb.Monster<Bomb>()
+        ModelDb.Monster<Orthodrone>()
     ];
     
     protected override IReadOnlyList<(MonsterModel, string?)> GenerateMonsters() =>
     [
         // (ModelDb.Monster<Chomper>().ToMutable(), null),
         // (ModelDb.Monster<TwigSlimeM>().ToMutable(), null)
-        (ModelDb.Monster<Bomb>().ToMutable(), null),
+        (ModelDb.Monster<Orthodrone>().ToMutable(), null),
         (ModelDb.Monster<TestMonster>().ToMutable(), null),
         (ModelDb.Monster<TestMonster>().ToMutable(), null)
     ];

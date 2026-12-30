@@ -27,7 +27,7 @@ public class VolatilePower() : AjamaEurekaOrthosPower
         
         Flash();
 
-        await CreatureCmd.Stun(Owner, ((Bomb?) Owner.Monster)?.RandomBranch.StateId);
+        await CreatureCmd.Stun(Owner, ((Orthodrone?) Owner.Monster)?.RandomBranch.StateId);
     }
 
     public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, CardModel? source, bool wasRemovalPrevented, float deathAnimLength)
