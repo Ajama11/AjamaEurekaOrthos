@@ -1,4 +1,6 @@
 {
+  "AJAMAEUREKAORTHOS-TEST_ENCOUNTER.title": "Test Encounter",
   "AJAMAEUREKAORTHOS-TEST_ENCOUNTER.loss": "How did {character} die to [gold]{encounter}[/gold]?",
-  "AJAMAEUREKAORTHOS-TEST_ENCOUNTER.title": "TestEncounter"
+  "AJAMAEUREKAORTHOS-RAFFLESIA_ELITE.title": "Rafflesia",
+  "AJAMAEUREKAORTHOS-RAFFLESIA_ELITE.loss": "{character} succumbed to [gold]{encounter}[/gold]'s hypnosis."
 }

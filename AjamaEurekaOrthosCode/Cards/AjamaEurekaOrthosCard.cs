@@ -3,6 +3,7 @@ using BaseLib.Extensions;
 using BaseLib.Utils;
 using AjamaEurekaOrthos.AjamaEurekaOrthosCode.Extensions;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Models.CardPools;
 
 namespace AjamaEurekaOrthos.AjamaEurekaOrthosCode.Cards;
 
@@ -13,6 +14,7 @@ namespace AjamaEurekaOrthos.AjamaEurekaOrthosCode.Cards;
 /// You can also just create the class manually; just make sure to inherit from this class.
 /// You will need to mark the cards you create with a <see cref="PoolAttribute"/>.
 /// </summary>
+[Pool(typeof(TokenCardPool))]
 public abstract class AjamaEurekaOrthosCard(int cost, CardType type, CardRarity rarity, TargetType target) :
     CustomCardModel(cost, type, rarity, target)
 {
